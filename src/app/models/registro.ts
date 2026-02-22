@@ -1,6 +1,8 @@
 export interface Registro {
-    id?: number;
+    id?: string;
     name: string;
     email: string;
-    telefono: string;
+    phone: string;
+    password:string;
+    rol:'ADMIN' | 'EMPLEADO';
 }

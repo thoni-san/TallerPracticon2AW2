@@ -10,7 +10,7 @@ export class PetService {
   
   private http = inject(HttpClient);
 
-  private API_PET='https://rickandmortyapi.com/'
+  private API_PET=''
 
   getComic():Observable<ApiResponse>{
     return this.http.get<ApiResponse>(this.API_PET);
