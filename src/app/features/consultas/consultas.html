@@ -1,38 +1,94 @@
-<div class="p-6 bg-gray-50 min-h-screen">
-  <h2 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">Consultas de Comic</h2>
+<div class="min-h-screen bg-gradient-to-br from-slate-100 to-blue-50 p-8">
 
-  <div class="max-w-2xl mx-auto mb-6 p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 shadow-sm animate-bounce">
-    <p class="font-medium">
+  <!-- TITULO PRINCIPAL -->
+  <div class="text-center mb-10">
+    <h2 class="text-4xl font-extrabold text-slate-800 tracking-wide">
+      Consultas de Comic
+    </h2>
+    <p class="text-gray-500 mt-2">Explora tus comics favoritos y revisa su información detallada</p>
+  </div>
+
+  <!-- MENSAJE DINAMICO -->
+  @if (mensajeAviso) {
+  <div class="max-w-3xl mx-auto mb-8 p-4 bg-indigo-100 border-l-4 border-indigo-500 text-indigo-800 shadow-md rounded-lg animate-pulse">
+    <p class="font-semibold text-center">
       {{mensajeAviso}}
     </p>
   </div>
+  }
 
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
 
-  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-    <div class="bg-white rounded-xl shadow-lg p-6">
-      <h3 class="text-xl font-bold text-gray-700 mb-4 border-b pb-2">COMIC QUE DESEAS ELEGIR</h3>
-      <ul class="space-y-3">
+    <!-- LISTA DE COMICS -->
+    <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
+      <h3 class="text-xl font-bold text-slate-700 mb-6 border-b pb-3">
+        🎬 Comic que deseas elegir
+      </h3>
+
+      <ul class="space-y-4">
         @for (comics of Comic; track comics.id) {
         <li (click)="verDetalles(comics)"
-          class="flex justify-between items-center p-3 hover:bg-indigo-50 border rounded-lg cursor-pointer transition-colors group">
-          <span class="text-gray-700 font-medium group-hover:text-indigo-600">{{comics.nombre}}</span>
-          <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full uppercase font-bold">Ver
-            Ficha</span>
+          class="flex justify-between items-center p-4 rounded-xl border bg-slate-50 hover:bg-indigo-50 hover:shadow-md cursor-pointer transition-all duration-300 group">
+
+          <div class="flex flex-col">
+            <span class="text-lg font-semibold text-slate-700 group-hover:text-indigo-600">
+              {{comics.nombre}}
+            </span>
+            <span class="text-xs text-gray-400">
+              ID: {{comics.id}} • Tipo: {{comics.especie}}
+            </span>
+          </div>
+
+          <span
+            class="text-xs bg-indigo-600 text-white px-3 py-1 rounded-full font-bold shadow group-hover:scale-105 transition">
+            Ver Ficha
+          </span>
         </li>
         }
       </ul>
     </div>
 
-    <div class="flex flex-col">
+    <!-- DETALLE DEL COMIC -->
+    <div class="flex flex-col gap-6">
       @if (comicSeleccionado) {
-      <app-detalle-comic [comic]="comicSeleccionado" (notificarAccion)="procesarAviso($event)">
-      </app-detalle-comic>
-      }@else{
-      <div
-        class="h-full border-2 border-dashed border-gray-300 rounded-xl flex items-center justify-center p-10 text-gray-400">
-        <p class="text-center italic">Selecciona un Comic para ver su portada</p>
+
+      <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-200 animate-fade-in">
+        <app-detalle-comic 
+          [comic]="comicSeleccionado" 
+          (notificarAccion)="procesarAviso($event)">
+        </app-detalle-comic>
       </div>
+
+      <!-- SECCION DE RESEÑAS -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
+        <h4 class="text-lg font-bold text-slate-700 mb-4">📝 Reseñas del Comic</h4>
+
+        <div class="space-y-3">
+          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
+            ⭐ Excelente historia y personajes muy bien desarrollados.
+          </div>
+          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
+            💥 Mucha acción y un argumento atrapante desde el inicio.
+          </div>
+          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
+            🎭 Un clásico que nunca pasa de moda.
+          </div>
+        </div>
+      </div>
+
+      } @else {
+
+      <div
+        class="h-full border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-12 text-gray-400 bg-white shadow-inner">
+        <span class="text-6xl mb-4">📚</span>
+        <p class="text-center italic text-lg">
+          Selecciona un Comic para ver su información detallada
+        </p>
+      </div>
+
       }
     </div>
+
   </div>
 </div>

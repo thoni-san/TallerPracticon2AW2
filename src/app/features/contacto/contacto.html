@@ -1,55 +1,99 @@
 <div class="p-6 bg-gray-50 min-h-screen">
+
+  <!-- Título -->
   <h2 class="text-3xl font-extrabold text-gray-800 mb-6 text-center">
     Formulario de Contacto
   </h2>
 
-  <!-- Carrusel de imágenes -->
-  <div id="controls-carousel" class="relative w-full" data-carousel="static">
-    <div class="relative h-56 overflow-hidden rounded-base md:h-96">
-      <!-- Imagen estática -->
-      <div class="duration-700 ease-in-out" data-carousel-item>
-        <img src="/images/Spider-punk.jpg" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="1">
-      </div>
+  <!-- Imagen principal -->
+  <div class="relative w-full">
+    <div class="relative h-56 overflow-hidden rounded-xl md:h-96 shadow-lg">
+      <img src="/images/Spider-punk.jpg"
+        class="absolute block w-full h-full object-cover"
+        alt="Spider Punk">
     </div>
   </div>
 
-  <!-- Párrafo atractivo debajo de la imagen -->
-  <div class="max-w-2xl mx-auto mb-6 p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 shadow-lg mt-6"> <!-- Añadido mt-6 para margen superior -->
+  <!-- Mensaje azul -->
+  <div
+    class="max-w-2xl mx-auto mb-6 p-4 bg-blue-100 border-l-4 border-blue-500 text-blue-700 shadow-lg mt-6 rounded-lg">
     <p class="font-semibold text-lg text-center">
-      ¡Bienvenido al lugar donde las novedades siempre están a la vuelta de la esquina! <br> ¡Te invitamos a explorar y formar parte de nuestra comunidad de ideas brillantes y emocionantes! 🌟
+      ¡Bienvenido al lugar donde las novedades siempre están a la vuelta de la esquina! <br>
+      ¡Te invitamos a explorar y formar parte de nuestra comunidad de ideas brillantes y emocionantes! 🌟
     </p>
   </div>
 
-  <!-- Notificación de novedades -->
-  <div class="max-w-2xl mx-auto mb-6 p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 shadow-lg">
-    <p class="font-medium">
+  <!-- Mensaje amarillo -->
+  <div
+    class="max-w-2xl mx-auto mb-6 p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 shadow-lg rounded-lg">
+    <p class="font-medium text-center">
       ¡Novedades Importantes! <strong>Envíanos tu mensaje y te responderemos pronto.</strong>
     </p>
   </div>
 
-  <!-- Formulario de contacto -->
-  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-8">
-    <form class="space-y-6">
+  <!-- Formulario -->
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-8 border border-gray-200">
+    <form class="space-y-6" (ngSubmit)="guardarMensaje()" #formContacto="ngForm">
+
+      <!-- Nombre -->
       <div>
         <label class="block text-gray-700 font-semibold mb-2">Nombre</label>
-        <input type="text" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Ingresa tu nombre">
+        <input type="text" name="nombre" [(ngModel)]="contacto.nombre" required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none"
+          placeholder="Ingresa tu nombre">
       </div>
 
+      <!-- Correo -->
       <div>
         <label class="block text-gray-700 font-semibold mb-2">Correo Electrónico</label>
-        <input type="email" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="ejemplo@email.com">
+        <input type="email" name="correo" [(ngModel)]="contacto.correo" required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none"
+          placeholder="ejemplo@email.com">
       </div>
 
+      <!-- Mensaje -->
       <div>
         <label class="block text-gray-700 font-semibold mb-2">Mensaje</label>
-        <textarea rows="4" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none" placeholder="Escribe tu mensaje aquí..."></textarea>
+        <textarea rows="4" name="mensaje" [(ngModel)]="contacto.mensaje" required
+          class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-indigo-400 outline-none"
+          placeholder="Escribe tu mensaje aquí..."></textarea>
       </div>
 
+      <!-- Botón -->
       <div class="text-center">
-        <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-lg transition-colors">
-          Enviar Mensaje
+        <button type="submit"
+          class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl shadow-md transition-all duration-300 transform hover:scale-105">
+          Enviar Mensaje 🚀
         </button>
       </div>
+
     </form>
   </div>
+
+  <!-- Sección de Reseñas -->
+<div class="max-w-5xl mx-auto mt-12">
+  <h3 class="text-2xl font-bold text-center text-gray-800 mb-6">
+    💬 Reseñas de la Comunidad
+  </h3>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div *ngFor="let c of comentarios"
+      class="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 hover:shadow-xl transition-all">
+
+      <div class="flex items-center mb-3">
+        <div
+          class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-lg">
+          {{ c.nombre.charAt(0) }}
+        </div>
+        <div class="ml-3">
+          <p class="font-semibold text-gray-800">{{ c.nombre }}</p>
+          <p class="text-sm text-gray-500">{{ c.correo }}</p>
+        </div>
+      </div>
+
+      <p class="text-gray-700 italic">“{{ c.mensaje }}”</p>
+    </div>
+  </div>
+</div>
+
 </div>

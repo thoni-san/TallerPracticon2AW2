@@ -10,7 +10,7 @@ export class RegistroService {
 
   private http = inject(HttpClient);
 
-  private API_USUARIOS = 'https://app-fire1-default-rtdb.firebaseio.com';
+  private API_USUARIOS = 'https://app-fire-ee460-default-rtdb.firebaseio.com/';
 
   /*getUsuarios(): Observable<Registro[]> {
     return this.http.get<Registro[]>(this.API_USUARIOS);
@@ -41,4 +41,9 @@ export class RegistroService {
   deleteUsuario(id:string):Observable<void>{
     return this.http.delete<void>(`${this.API_USUARIOS}/usuarios/${id}.json`);
   }
+
+  patchUsuario(id:string, usuarioParcial:Partial<Registro>):Observable<any>{
+  return this.http.patch(`${this.API_USUARIOS}/usuarios/${id}.json`, usuarioParcial);
+}
+
 }

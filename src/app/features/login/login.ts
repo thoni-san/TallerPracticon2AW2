@@ -2,7 +2,6 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth-service';
 import { FormsModule } from '@angular/forms';
-import { routes } from '../../app.routes';
 
 @Component({
   selector: 'app-login',
