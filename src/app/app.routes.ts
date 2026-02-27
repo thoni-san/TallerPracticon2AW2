@@ -13,13 +13,15 @@ export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
 
   { path: 'login', component: Login },
-  { path: 'registro', component: Registro, canActivate:[authGuard]},
+  { path: 'registro', component: Registro },
 
   { path: 'inicio', component: Home },
   { path: 'consultas', component: Consultas },
   { path: 'contacto', component: Contacto },
+
   { path: 'comic', component: Comic },
 
-  { path: '**', component: Pagina404 }
+  { path: '**', component: Pagina404, canActivate:[authGuard]  }
 
 ];
+

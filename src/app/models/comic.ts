@@ -3,4 +3,5 @@ export interface Comic {
   nombre: string;
   especie?: string;
   historial?: string;
+  imagen: string;
 }

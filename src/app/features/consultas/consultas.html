@@ -1,93 +1,113 @@
-<div class="min-h-screen bg-gradient-to-br from-slate-100 to-blue-50 p-8">
+<div class="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-slate-200 p-8">
 
-  <!-- TITULO PRINCIPAL -->
-  <div class="text-center mb-10">
-    <h2 class="text-4xl font-extrabold text-slate-800 tracking-wide">
-      Consultas de Comic
+  <div class="text-center mb-12">
+    <h2 class="text-4xl font-extrabold text-indigo-800 tracking-wide">
+      📖 Biblioteca de Lectura
     </h2>
-    <p class="text-gray-500 mt-2">Explora tus comics favoritos y revisa su información detallada</p>
-  </div>
-
-  <!-- MENSAJE DINAMICO -->
-  @if (mensajeAviso) {
-  <div class="max-w-3xl mx-auto mb-8 p-4 bg-indigo-100 border-l-4 border-indigo-500 text-indigo-800 shadow-md rounded-lg animate-pulse">
-    <p class="font-semibold text-center">
-      {{mensajeAviso}}
+    <p class="text-gray-600 mt-3 text-lg">
+      Elige tu historia favorita y comienza la aventura
     </p>
   </div>
+
+  @if (mensajeAviso) {
+    <div class="max-w-3xl mx-auto mb-8 p-4 bg-green-100 border-l-4 border-green-500 text-green-800 shadow-md rounded-lg">
+      <p class="font-semibold text-center">
+        {{mensajeAviso}}
+      </p>
+    </div>
   }
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
 
-    <!-- LISTA DE COMICS -->
-    <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-200">
-      <h3 class="text-xl font-bold text-slate-700 mb-6 border-b pb-3">
-        🎬 Comic que deseas elegir
+    <div class="md:col-span-1 bg-white rounded-2xl shadow-xl p-6 border border-indigo-100">
+      <h3 class="text-xl font-bold text-indigo-700 mb-6 border-b pb-3">
+        📚 Historias Disponibles
       </h3>
 
-      <ul class="space-y-4">
+      <ul class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+
         @for (comics of Comic; track comics.id) {
-        <li (click)="verDetalles(comics)"
-          class="flex justify-between items-center p-4 rounded-xl border bg-slate-50 hover:bg-indigo-50 hover:shadow-md cursor-pointer transition-all duration-300 group">
+          <li 
+            (click)="verDetalles(comics)"
+            class="flex gap-4 items-center p-4 rounded-xl border bg-indigo-50 hover:bg-indigo-100 hover:shadow-lg cursor-pointer transition-all duration-300">
 
-          <div class="flex flex-col">
-            <span class="text-lg font-semibold text-slate-700 group-hover:text-indigo-600">
-              {{comics.nombre}}
-            </span>
-            <span class="text-xs text-gray-400">
-              ID: {{comics.id}} • Tipo: {{comics.especie}}
-            </span>
-          </div>
+            <img 
+              [src]="comics.imagen"
+              alt="Imagen del comic"
+              class="w-16 h-20 object-cover rounded-lg shadow-md">
 
-          <span
-            class="text-xs bg-indigo-600 text-white px-3 py-1 rounded-full font-bold shadow group-hover:scale-105 transition">
-            Ver Ficha
-          </span>
-        </li>
+            <div class="flex flex-col">
+              <span class="text-lg font-bold text-slate-700">
+                {{comics.nombre}}
+              </span>
+
+              <span class="text-xs text-gray-500">
+                Historia #{{comics.id}}
+              </span>
+            </div>
+
+          </li>
         }
+
       </ul>
     </div>
 
-    <!-- DETALLE DEL COMIC -->
-    <div class="flex flex-col gap-6">
+    <div class="md:col-span-2 flex flex-col gap-6">
+
       @if (comicSeleccionado) {
 
-      <div class="bg-white rounded-2xl shadow-xl p-6 border border-slate-200 animate-fade-in">
-        <app-detalle-comic 
-          [comic]="comicSeleccionado" 
-          (notificarAccion)="procesarAviso($event)">
-        </app-detalle-comic>
-      </div>
+        <div class="bg-white rounded-2xl shadow-2xl p-8 border border-indigo-100">
 
-      <!-- SECCION DE RESEÑAS -->
-      <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-200">
-        <h4 class="text-lg font-bold text-slate-700 mb-4">📝 Reseñas del Comic</h4>
+          <div class="grid md:grid-cols-2 gap-8 items-center">
 
-        <div class="space-y-3">
-          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
-            ⭐ Excelente historia y personajes muy bien desarrollados.
+            <div class="flex justify-center">
+              <img 
+                [src]="comicSeleccionado.imagen"
+                alt="Portada del comic"
+                class="w-64 h-80 object-cover rounded-2xl shadow-xl">
+            </div>
+
+            <div>
+
+              <h3 class="text-3xl font-extrabold text-indigo-800 mb-3">
+                {{comicSeleccionado.nombre}}
+              </h3>
+
+              <p class="text-gray-500 text-sm mb-4">
+                Tipo: {{comicSeleccionado.especie}}
+              </p>
+
+              <div class="bg-slate-50 p-5 rounded-xl shadow-inner text-gray-700 leading-relaxed">
+                {{comicSeleccionado.historial}}
+              </div>
+
+              <button
+                (click)="procesarAviso('📖 Disfruta la lectura de ' + comicSeleccionado.nombre + '!')"
+                class="mt-6 w-full bg-indigo-700 hover:bg-indigo-800 text-white px-6 py-3 rounded-xl font-bold shadow-lg transition">
+                Comenzar Lectura
+              </button>
+
+            </div>
+
           </div>
-          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
-            💥 Mucha acción y un argumento atrapante desde el inicio.
-          </div>
-          <div class="p-3 bg-slate-100 rounded-lg text-sm text-gray-700">
-            🎭 Un clásico que nunca pasa de moda.
-          </div>
+
         </div>
-      </div>
 
       } @else {
 
-      <div
-        class="h-full border-2 border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center p-12 text-gray-400 bg-white shadow-inner">
-        <span class="text-6xl mb-4">📚</span>
-        <p class="text-center italic text-lg">
-          Selecciona un Comic para ver su información detallada
-        </p>
-      </div>
+        <div
+          class="h-full border-2 border-dashed border-indigo-300 rounded-2xl flex flex-col items-center justify-center p-12 text-indigo-400 bg-white shadow-inner">
+
+          <span class="text-7xl mb-4">📖</span>
+
+          <p class="text-center italic text-lg">
+            Selecciona una historia para empezar a leer
+          </p>
+
+        </div>
 
       }
+
     </div>
 
   </div>

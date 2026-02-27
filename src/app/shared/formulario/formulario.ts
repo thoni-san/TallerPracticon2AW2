@@ -6,6 +6,7 @@ import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-formulario',
+  standalone: true,
   imports: [FormsModule],
   templateUrl: './formulario.html',
   styleUrl: './formulario.css',
@@ -13,20 +14,19 @@ import { AuthService } from '../../services/auth-service';
 export class Formulario implements OnInit {
 
   private serviciosUsuario = inject(RegistroService);
-  
+  servicioAuth = inject(AuthService);
 
   listaUsuarios = signal<Registro[]>([]);
 
   nuevoComic: Registro = {
-    name: '',
+    id: 0,
+    nombre: '',
     email: '',
-    phone: '',
-    password:'',
-    rol:'EMPLEADO'
+    password: '',
+    rol: 'ROLE_COMIC'
   };
 
   editando = false;
-servicioAuth = inject(AuthService);
 
   ngOnInit() {
     this.obtenerUsuarios();
@@ -34,41 +34,79 @@ servicioAuth = inject(AuthService);
 
   obtenerUsuarios() {
     this.serviciosUsuario.getUsuarios().subscribe((datosUsuarios: Registro[]) => {
-      this.listaUsuarios.set(datosUsuarios)
+      this.listaUsuarios.set(datosUsuarios);
     });
   }
 
-  eliminarUsuario(id: string) {
+  eliminarUsuario(id: number) {
     if (confirm('¿Desea eliminar el registro?')) {
       this.serviciosUsuario.deleteUsuario(id).subscribe(() => {
-        //this.listaUsuarios.set(this.listaUsuarios().filter(u => u.id !== id));
+        alert('Usuario eliminado correctamente');
         this.obtenerUsuarios();
-      })
+      });
     }
   }
 
   seleccionarParaEditar(user: Registro) {
     this.editando = true;
-    this.nuevoComic = { ...user};
+
+    this.nuevoComic = {
+      id: user.id,
+      nombre: user.nombre,
+      email: user.email,
+      password: user.password,
+      rol: user.rol
+    };
+
+    alert('Usuario seleccionado para editar');
   }
 
   guardarUsuario() {
-    console.log("USUARIO A GUARDAR", this.nuevoComic);
-    if (this.editando && this.nuevoComic.id) {
-      this.serviciosUsuario.putUsuario(this.nuevoComic.id, this.nuevoComic).subscribe(() => {
-        this.obtenerUsuarios();
-        this.resetear();
-      });
+
+    if (this.editando) {
+
+      if (confirm('¿Desea editar el registro?')) {
+
+        this.serviciosUsuario.putUsuario(this.nuevoComic.id!, this.nuevoComic)
+        .subscribe(() => {
+
+          alert('Usuario editado correctamente');
+
+          this.obtenerUsuarios();
+
+          this.resetear();
+
+        });
+
+      }
+
     } else {
-      this.serviciosUsuario.postUsuarios(this.nuevoComic).subscribe(() => {
+
+      this.serviciosUsuario.postUsuarios(this.nuevoComic)
+      .subscribe(() => {
+
+        alert('Usuario registrado correctamente');
+
         this.obtenerUsuarios();
+
         this.resetear();
+
       });
+
     }
+
   }
 
   resetear() {
     this.editando = false;
-    this.nuevoComic = { name:'', email:'', phone:'', password:'', rol:'EMPLEADO' };
+
+    this.nuevoComic = {
+      id: 0,
+      nombre: '',
+      email: '',
+      password: '',
+      rol: 'ROLE_COMIC'
+    };
   }
+
 }

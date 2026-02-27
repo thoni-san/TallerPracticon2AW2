@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
@@ -16,34 +16,68 @@ export class Comic implements OnInit {
 
   comic: any[] = [];
 
+  comicSeleccionado: any = null;
+
+  cargando = false;
+
+  private http = inject(HttpClient);
+
   private api = 'https://akabab.github.io/superhero-api/api/all.json';
 
-  constructor(private http: HttpClient) {}
 
   ngOnInit() {
     this.cargarComics();
   }
 
+
   cargarComics() {
-    this.http.get<any[]>(this.api).subscribe(data => {
-      // Convertimos los datos de la API al formato de tu arreglo
-      this.comic = data.slice(0, 20).map(hero => ({
-        nombre: hero.name,
-        especie: hero.biography.publisher || 'Comic',
-        urgencia: this.generarUrgencia(),
-        recuperacion: Math.floor(Math.random() * 100) + 1
-      }));
+
+    this.cargando = true;
+
+    this.http.get<any[]>(this.api).subscribe({
+
+      next: (data) => {
+
+        this.comic = data.slice(0, 50).map(hero => ({
+          nombre: hero.name,
+          descripcion: hero.biography.fullName || 'Sin descripción',
+          editorial: hero.biography.publisher || 'Comic',
+          imagen: hero.images.sm,
+          detalle: hero.work.occupation || 'Héroe del universo cómic'
+        }));
+
+        this.cargando = false;
+
+      },
+
+      error: () => {
+
+        alert('Error al cargar la API');
+
+        this.cargando = false;
+
+      }
+
     });
+
   }
 
-  generarUrgencia(): string {
-    const niveles = ['alta', 'media', 'baja'];
-    return niveles[Math.floor(Math.random() * niveles.length)];
+
+  seleccionarComic(c: any) {
+    this.comicSeleccionado = c;
   }
+
 
   get comicsFiltrados() {
+
+    if(!this.filtro){
+      return this.comic;
+    }
+
     return this.comic.filter(c =>
       c.nombre.toLowerCase().includes(this.filtro.toLowerCase())
     );
+
   }
+
 }

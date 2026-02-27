@@ -19,7 +19,7 @@ export class Contacto implements OnInit {
 
   comentarios: any[] = [];
 
-  private url = 'https://app-fire-ee460-default-rtdb.firebaseio.com/contactos.json';
+  private url = 'http://localhost:8080/mensajes/guardarMensaje';
 
   constructor(private http: HttpClient) {}
 
@@ -32,7 +32,7 @@ export class Contacto implements OnInit {
       next: () => {
         alert('Mensaje enviado correctamente 🚀');
         this.contacto = { nombre: '', correo: '', mensaje: '' };
-        this.obtenerComentarios(); // refresca lista
+        this.obtenerComentarios();
       },
       error: () => {
         alert('Error al enviar el mensaje ❌');

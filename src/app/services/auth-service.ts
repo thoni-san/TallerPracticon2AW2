@@ -2,14 +2,14 @@ import { inject, Injectable, signal } from '@angular/core';
 import { getAuth, signInWithEmailAndPassword, signOut, User } from 'firebase/auth';
 import { map, Observable } from 'rxjs';
 import { RegistroService } from './registro-service';
+import { HttpClient } from '@angular/common/http';
+import { Registro } from '../models/registro';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
 
-  //usuario: User | null = null;
-  //private auth = getAuth();
 
   private servicioUsuario = inject(RegistroService);
 
@@ -17,10 +17,15 @@ export class AuthService {
 
   rolActual = signal<string | null>(localStorage.getItem('rol'));
 
-  login(email: string, password: string): Observable<boolean> {
-    return this.servicioUsuario.getUsuarios().pipe(
-      map(usuarios => {
-        const usuarioCoincide = usuarios.find(u => u.email === email && u.password === password);
+  private http = inject(HttpClient);
+  private API_LOGIN = 'http://localhost:8080/login';
+
+  login(email: string, contrasenia: string): Observable<boolean> {
+
+    return this.http.post<Registro | null>(this.API_LOGIN, {email, password:contrasenia}).pipe(
+
+      map(usuarioCoincide => {
+
         if(usuarioCoincide){
           localStorage.setItem('sesion','true');
 

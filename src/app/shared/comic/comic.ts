@@ -1,22 +1,56 @@
-import { Component, inject, signal } from '@angular/core';
-import { PetService } from '../../services/pet-service';
-import { Pet } from '../../models/pet';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-comic',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './comic.html',
   styleUrl: './comic.css',
 })
-export class Comic {
+export class Comic implements OnInit {
 
-  private comicServicio = inject(PetService)
+  filtro: string = '';
 
-  comic = signal<Pet[]>([]);
+  comic: any[] = [];
 
-  ngOnInit(){
-    this.comicServicio.getComic().subscribe(datos=>{
-      this.comic.set(datos.data);
-    })
+  comicSeleccionado: any = null;
+
+  private api = 'https://akabab.github.io/superhero-api/api/all.json';
+
+  constructor(private http: HttpClient, private route: ActivatedRoute) {}
+
+  ngOnInit() {
+    this.cargarComics();
+    this.route.queryParams.subscribe(params => {
+    if (params['nombre']) {
+      this.filtro = params['nombre'];
+    }
+  });
+}
+
+  cargarComics() {
+    this.http.get<any[]>(this.api).subscribe(data => {
+      this.comic = data.slice(0, 20).map(hero => ({
+        nombre: hero.name,
+        descripcion: hero.biography.fullName || 'Sin descripción',
+        editorial: hero.biography.publisher || 'Comic',
+        imagen: hero.images.sm,
+        detalle: hero.work.occupation || 'Héroe del universo cómic'
+      }));
+    });
+  }
+
+  seleccionarComic(c: any) {
+    this.comicSeleccionado = c;
+  }
+
+  get comicsFiltrados() {
+    return this.comic.filter(c =>
+      c.nombre.toLowerCase().includes(this.filtro.toLowerCase())
+    );
   }
 }

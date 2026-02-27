@@ -19,18 +19,37 @@ export class Login {
   private router = inject(Router);
 
   iniciarSesion() {
+
+    // ✅ VALIDAR CAMPOS VACÍOS
+    if(this.email.trim() === '' || this.password.trim() === ''){
+      alert('⚠️ Debe completar todos los campos');
+      return;
+    }
+
     this.servicioAuth.login(this.email, this.password).subscribe(success=>{
+
       if(success){
-        alert('Bienvenidos al Sistema');
+
+        alert('✅ Bienvenidos al Sistema');
         this.router.navigate(['/inicio']);
+
       }else{
-        alert('Usuario Incorrecto')
+
+        alert('❌ Usuario no registrado o contraseña incorrecta');
+
       }
+
+    }, error => {
+
+      alert('🚫 Error al conectar con el servidor');
+
     });
+
   }
 
   cerrarSesion() {
     this.servicioAuth.logout();
+    alert('👋 Sesión cerrada correctamente');
   }
 
 }
